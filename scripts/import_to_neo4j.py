@@ -47,7 +47,7 @@ def main():
     NEO4J_USER = os.environ.get("NEO4J_USER", "neo4j")
     NEO4J_PASSWORD = os.environ.get("NEO4J_PASSWORD", "your_password") # 请替换为你的密码
 
-    json_path = "data/fanren_kg.json"
+    json_path = "data/kg_data.json"
 
     try:
         with open(json_path, "r", encoding="utf-8") as f:

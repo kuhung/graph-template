@@ -10,6 +10,7 @@ import { GraphData, GraphConfig, NodeData } from '@/types/graph'
 import { generateDemoData } from '@/utils/Data'
 import { GraphLayoutType, NODE_TYPE_CONFIGS, DEFAULT_SELECTED_NODE_TYPES } from '@/constants/graph'
 import useResponsive from '@/utils/useResponsive'
+import { appConfig } from '@/config'
 
 const { Content } = Layout
 
@@ -154,8 +155,8 @@ const GraphView = () => {
     return (
       <div className="loading-container">
         <Spin size="large" />
-        <div className="loading-title">凡人修仙传</div>
-        <div className="loading-subtitle">正在加载人物关系图谱...</div>
+        <div className="loading-title">{appConfig.title}</div>
+        <div className="loading-subtitle">正在加载知识图谱...</div>
       </div>
     )
   }
@@ -231,14 +232,16 @@ const GraphView = () => {
         
         {/* 二维码弹窗 */}
         <QRCodeModal
-          title="打赏支持"
-          imageUrl="/sponsor-qr-code.png"
+          title={appConfig.qrCodeModal.sponsorTitle}
+          imageUrl={appConfig.qrCodeModal.sponsorImageUrl}
+          modalText={appConfig.qrCodeModal.modalText}
           visible={modalState.sponsor}
           onClose={handleCloseSponsorModal}
         />
         <QRCodeModal
-          title="加入社群"
-          imageUrl="/join-group-qr-code.png"
+          title={appConfig.qrCodeModal.joinGroupTitle}
+          imageUrl={appConfig.qrCodeModal.joinGroupImageUrl}
+          modalText={appConfig.qrCodeModal.modalText}
           visible={modalState.joinGroup}
           onClose={handleCloseJoinGroupModal}
         />

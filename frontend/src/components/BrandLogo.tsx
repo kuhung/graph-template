@@ -1,11 +1,12 @@
 import React from 'react';
 import './BrandLogo.css';
+import { appConfig } from '@/config';
 
 const BrandLogo: React.FC = () => {
   return (
     <div className="brand-logo">
-      <h1>Deep Relationship</h1>
-      <p>凡人修仙传</p>
+      <h1>{appConfig.title}</h1>
+      <p>{appConfig.subtitle}</p>
     </div>
   );
 };

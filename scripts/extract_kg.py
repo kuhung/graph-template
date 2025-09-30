@@ -25,9 +25,9 @@ def extract_knowledge():
 
     # 定义指导LLM进行抽取的提示（Prompt）
     context_prompt = """
-    你是一个熟读《凡人修仙传》的专家。请从以下文本中，严格按照 (人物A, 关系, 人物B) 的格式，抽取所有人物之间的关系三元组。
-    关系类型请从以下列表中选择：[师徒, 父子, 母子, 夫妻, 敌人, 盟友, 同门]。
-    如果存在书中未明确但可以合理推断的关系，也请抽取出来。只输出三元组列表，不要任何其他解释。
+    你是一个知识图谱构建专家。请从以下文本中，严格按照 (实体A, 关系, 实体B) 的格式，抽取所有实体之间的关系三元组。
+    关系类型请根据文本内容自行判断和定义。
+    只输出三元组列表，不要任何其他解释。
     """
 
     print("开始从文本中抽取知识图谱，这可能需要很长时间...")
@@ -41,7 +41,7 @@ def extract_knowledge():
         "edges": [{"source": r[0], "target": r[2], "label": r[1]} for r in graph.relations]
     }
 
-    output_path = "data/fanren_kg.json"
+    output_path = "data/kg_data.json"
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(graph_data, f, ensure_ascii=False, indent=2)
 

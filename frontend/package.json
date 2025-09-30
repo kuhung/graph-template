@@ -1,8 +1,8 @@
 {
-  "name": "deep-relationship-frontend",
+  "name": "knowledge-graph-template-frontend",
   "version": "1.0.0",
   "type": "module",
-  "description": "凡人修仙传人物关系图谱可视化前端应用",
+  "description": "A template for building knowledge graph visualization applications.",
   "author": "kuhung <hi@kuhung.me>",
   "license": "MIT",
   "scripts": {
